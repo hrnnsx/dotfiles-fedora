@@ -1,0 +1,14 @@
+[config]
+reload_apps = false
+
+[templates.quickshell]
+input_path = "~/.config/matugen/templates/Ascii.qml"
+output_path = "~/.config/quickshell/config/GeneratedColors.qml"
+
+[templates.kitty]
+input_path = "~/.config/matugen/templates/Kitty.conf"
+output_path = "~/dotfiles/kitty/.config/kitty/colors.conf"
+
+[templates.hyprland]
+input_path = "~/.config/matugen/templates/Hyprland.lua"
+output_path = "~/dotfiles/hypr/.config/hypr/lua/generated_colors.lua"

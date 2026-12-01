@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+WALLPAPER_DIR="$HOME/dotfiles/wallpapers"
+MONITOR="eDP-1"
+MATUGEN_CONFIG="$HOME/.config/matugen/config.toml"
+
+if [[ $# -ne 1 ]]; then
+    echo "Usage: set-wallpaper <category/filename>"
+    echo "Example: set-wallpaper anime/landscape.png"
+    exit 1
+fi
+
+WALLPAPER="$WALLPAPER_DIR/$1"
+
+if [[ ! -f "$WALLPAPER" ]]; then
+    echo "Wallpaper not found: $1"
+    exit 1
+fi
+
+case "${WALLPAPER,,}" in
+    *.png|*.jpg|*.jpeg|*.webp) ;;
+    *)
+        echo "Unsupported image format."
+        exit 1
+        ;;
+esac
+
+echo "Generating color palette..."
+matugen --config "$MATUGEN_CONFIG" image "$WALLPAPER" \
+    --source-color-index 0
+
+echo "Checking Hyprpaper..."
+
+if ! pgrep -x hyprpaper >/dev/null; then
+    hyprpaper --config "$HOME/.config/hypr/wallpaper/hyprpaper.conf" \
+        >/tmp/hyprpaper.log 2>&1 &
+
+    for _ in {1..20}; do
+        if hyprctl hyprpaper listloaded >/dev/null 2>&1; then
+            break
+        fi
+        sleep 0.25
+    done
+fi
+
+echo "Changing wallpaper..."
+hyprctl hyprpaper wallpaper "$MONITOR,$WALLPAPER,cover"
+
+echo "Reloading Quickshell..."
+
+INSTANCE_ID="$(qs list | awk '/^Instance / {gsub(":", "", $2); print $2; exit}')"
+
+if [[ -n "$INSTANCE_ID" ]]; then
+    qs kill -i "$INSTANCE_ID"
+fi
+
+qs -n -d
+
+echo "Wallpaper and theme updated: $1"

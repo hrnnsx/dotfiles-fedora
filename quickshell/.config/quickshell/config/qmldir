@@ -1,0 +1,3 @@
+module qs.config
+singleton Ascii 1.0 Ascii.qml
+singleton GeneratedColors 1.0 GeneratedColors.qml

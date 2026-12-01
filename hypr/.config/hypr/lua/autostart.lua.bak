@@ -1,0 +1,15 @@
+-- Start desktop components when Hyprland launches
+
+hl.on("hyprland.start", function()
+    -- Status bar
+    hl.exec_cmd("waybar")
+
+    -- Notification daemon
+    hl.exec_cmd("mako")
+
+    -- Wallpaper daemon
+    hl.exec_cmd("hyprpaper --config ~/.config/hypr/wallpaper/hyprpaper.conf")
+
+    -- Idle management
+    hl.exec_cmd("hypridle --config ~/.config/hypr/idle/hypridle.conf")
+end)

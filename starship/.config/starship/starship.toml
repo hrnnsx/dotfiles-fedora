@@ -1,0 +1,45 @@
+# General
+add_newline = true
+command_timeout = 1000
+
+format = """
+[╭─](#777777)$directory$git_branch$git_status
+[╰─](#777777)$character"""
+
+# Directory
+[directory]
+style = "bold #7fbbb3"
+format = "[$path]($style) "
+truncation_length = 3
+truncate_to_repo = true
+read_only = " 󰌾"
+
+# Git branch
+[git_branch]
+symbol = " "
+style = "bold #d699b6"
+format = "[$symbol$branch]($style) "
+
+# Git status
+[git_status]
+style = "#e67e80"
+format = '([$all_status$ahead_behind]($style) )'
+
+# Prompt character
+[character]
+success_symbol = "[❯](#a7c080)"
+error_symbol = "[❯](#e67e80)"
+vimcmd_symbol = "[❮](#d4be98)"
+
+# Disable unnecessary modules
+[package]
+disabled = true
+
+[hostname]
+disabled = true
+
+[username]
+disabled = true
+
+[cmd_duration]
+disabled = true
