@@ -103,6 +103,17 @@ PanelWindow {
         }
     }
 
+    Item {
+	anchors.centerIn: parent
+	height: parent.height
+	width: mediaPlayer.implicitWidth
+
+	AsciiMediaPlayer {
+		id: mediaPlayer
+		anchors.centerIn: parent
+	}
+    }
+
     Row {
         anchors.right: parent.right
         anchors.rightMargin: 2 * Ascii.cw

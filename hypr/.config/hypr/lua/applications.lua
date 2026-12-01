@@ -3,7 +3,7 @@ return {
     terminal = "kitty",
     file_manager = "kitty --title Yazi yazi",
     launcher = "qs ipc call startmenu toggle",
-    browser = "brave-browser",
+    browser = "brave-origin",
 
     lock_screen = "hyprlock --config ~/.config/hypr/lock/hyprlock.conf",
 
