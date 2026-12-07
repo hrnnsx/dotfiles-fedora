@@ -8,8 +8,9 @@ Item {
 
     readonly property var players: Mpris.players.values
     readonly property var activePlayer: {
-        const playing = players.find(player => player.isPlaying)
-        return playing ?? players[0] ?? null
+        const playing =  players.find(player => player.isPlaying)
+	const paused = players.find(player => player.playbackState === MprisPlaybackState.Paused)
+	return playing ?? paused ?? null
     }
 
     visible: activePlayer !== null
